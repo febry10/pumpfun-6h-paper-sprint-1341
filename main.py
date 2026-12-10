@@ -229,7 +229,7 @@ def on_batch(state, batch):
                 mint, int(e["slot"]), e.get("creator", ""), price
             )
             coins[mint].samples.append(
-                (int(e["slot"]), price, int(e["real_quote_reserves"]))
+                (int(e["slot"]), price, int(e.get("real_quote_reserves", 0)))
             )
             seen_mints += 1
             continue
