@@ -14,10 +14,9 @@ pump.fun attempts are baked in as design rules, not copied code):
     fast reserve ramp with *dispersed* retail flow: many distinct non-creator
     buyers, no single wallet dominating, net SOL flowing in, creator not
     dumping. Bundled launches (one wallet, instant spike) are skipped.
-  * The first buy is a small option (0.05 SOL). Size is only added while the
+  * The first buy is a small option (0.08 SOL). Size is only added while the
     position is already in profit AND reserves and price keep climbing, so
-    losers never get averaged down. Runners are let ride to a wide take
-    profit; losers are cut on a wide stop, a stall, or a time limit.
+    losers never get averaged down (up to 5 adds, 0.40 SOL per coin).
   * No guardrail probes: buying random coins to hit a pace target burns fees
     and position slots. The entry filter itself must clear 20 coins.
 
@@ -41,7 +40,7 @@ LAMPORTS = makefun_bot.LAMPORTS_PER_SOL
 WINDOW = 90
 # Entry: coin age in slots.
 MIN_AGE = 30
-MAX_AGE = 900
+MAX_AGE = 600
 # Entry: real SOL reserves at decision time.
 MIN_RQ_SOL = 1.5
 MAX_RQ_SOL = 50.0
@@ -49,28 +48,28 @@ MAX_RQ_SOL = 50.0
 MIN_MULT = 1.1
 MAX_MULT = 8.0
 # Entry: retail dispersion over the window.
-MIN_BUYERS = 8
+MIN_BUYERS = 12
 MIN_WINDOW_BUYS = 5
-MAX_BUYER_SHARE = 0.5
-MIN_NET_SOL = 0.25
+MAX_BUYER_SHARE = 0.4
+MIN_NET_SOL = 0.5
 # Entry: reserves must be ramping (now vs ~WINDOW slots ago).
-MIN_RQ_GROWTH = 1.3
+MIN_RQ_GROWTH = 1.5
 # Entry: creator dumping kills the signal.
 MAX_CREATOR_SELL_SOL = 0.2
 # Sizing (SOL).
-FIRST_BUY_SOL = 0.05
+FIRST_BUY_SOL = 0.08
 ADD_SOL = 0.10
 MAX_INVESTED_SOL = 0.40
-MAX_ADDS = 3
-ADD_MIN_PROFIT = 0.10       # add only while position value >= cost * 1.10
+MAX_ADDS = 5
+ADD_MIN_PROFIT = 0.10
 ADD_MIN_PRICE_STEP = 0.03   # ... and price >= last add price * 1.03
 ADD_MIN_RQ_STEP = 0.05      # ... and reserves grew 5% since the last add
 ADD_MIN_GAP_SLOTS = 20
 # Exits.
-TAKE_PROFIT = 0.50          # sell whole at value >= cost * 1.50
-STOP_LOSS = 0.20            # sell whole at value <= cost * 0.80
-MAX_HOLD_SLOTS = 1200
-STALL_SLOTS = 300           # no reserve growth for this long ...
+TAKE_PROFIT = 0.80
+STOP_LOSS = 0.15
+MAX_HOLD_SLOTS = 300
+STALL_SLOTS = 300
 STALL_MAX_VALUE = 1.10      # ... while value < cost * 1.10 -> exit
 # Re-entry.
 MAX_ENTRIES = 2
